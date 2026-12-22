@@ -1,0 +1,52 @@
+# The web server in front of Tukko on one computer, over plain HTTP. The chat socket and the
+# photo links go to the API, the API's internal routes answer 404, and everything else is the
+# web app.
+
+{
+	admin off
+}
+
+:80 {
+	encode gzip
+
+	header {
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "camera=(self), microphone=(), geolocation=(), payment=(), usb=(), serial=(), bluetooth=(), hid=(), midi=(), display-capture=()"
+		-Server
+	}
+
+	@files path /dev/files/* /api/v1/dev/files/*
+	# The test-mode pay button: the web app signs it in as the customer and passes it on.
+	@testpay path_regexp ^/api/v1/dev/payments/[^/]+/succeed$
+	@internal path /dev/* /api/v1/dev/* /healthz /docs /redoc /openapi.json
+	@api path /ws/* /webhooks/* /readyz
+
+	route {
+		reverse_proxy @files api:8000 {
+			header_up X-Forwarded-For {client_ip}
+		}
+		reverse_proxy @testpay web:3000 {
+			header_up X-Forwarded-For {client_ip}
+		}
+		respond @internal 404
+		reverse_proxy @api api:8000 {
+			header_up X-Forwarded-For {client_ip}
+		}
+		reverse_proxy web:3000 {
+			header_up X-Forwarded-For {client_ip}
+
+			# The page shell carries two inline scripts; the web server sends their hashes, so the
+			# policy allows exactly those and no other inline code.
+			@page header Content-Type text/html*
+			handle_response @page {
+				header Content-Security-Policy "default-src 'self'; script-src 'self' {rp.header.X-Csp-Script-Hashes} https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; frame-src https://challenges.cloudflare.com; worker-src 'self'; manifest-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+				header -X-Csp-Script-Hashes {
+					defer
+				}
+				copy_response
+			}
+		}
+	}
+}

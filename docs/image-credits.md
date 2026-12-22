@@ -1,0 +1,25 @@
+# Photo credits
+
+The photographs in the web app, who took them, where each was published and the licence it is used under. The same list is on the Photo credits page of the app (`/credits`). They illustrate kinds of work; the people in them are not tukang on Tukko.
+
+The one CC BY-SA photo (`join/ceiling-wiring`) is shared under CC BY-SA 4.0 in its resized and cropped form too, as its licence asks.
+
+## Credits
+
+Downloaded on 16 December 2026. The Pexels photographers' names and pages come from each photo's download link; their licence asks for no credit, and we give it anyway. Where a source names no page of the photographer's own, only the photo's page is linked.
+
+| File | Photographer | Source page | Licence | Attribution |
+|---|---|---|---|---|
+| `images/electrical/breaker-panel-{480,768,1024,1600}.webp` | [Ranjeet](https://www.pexels.com/@ranjeet-860714737/) | [Pexels](https://www.pexels.com/photo/a-man-is-working-on-an-electrical-panel-27928762/) | [Pexels License](https://www.pexels.com/license/) | "A man is working on an electrical panel" by Ranjeet, Pexels License. Resized. |
+| `images/electrical/consumer-unit-{480,768,960}.webp` | [Michal Jarmoluk](https://stocksnap.io/author/34629) | [StockSnap](https://stocksnap.io/photo/electrician-electricity-3A5FXM89OG) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | "Electrician Electricity" by Michal Jarmoluk, CC0 1.0. Resized. |
+| `images/electrical/socket-{480,768,960}.webp` | [Michal Jarmoluk](https://stocksnap.io/author/34629) | [StockSnap](https://stocksnap.io/photo/electrician-electricity-QJ55PI34SY) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | "Electrician Electricity" by Michal Jarmoluk, CC0 1.0. Resized. |
+| `images/aircond/outdoor-unit-{480,768,1024,1110}.webp` | [Jose Andres Pacheco Cortes](https://www.pexels.com/@jose-andres-pacheco-cortes-3641213/) | [Pexels](https://www.pexels.com/photo/man-taping-a-hose-5463576/) | [Pexels License](https://www.pexels.com/license/) | "Man taping a hose" by Jose Andres Pacheco Cortes, Pexels License. Resized and cropped. |
+| `images/aircond/split-unit-{480,768,1024,1600}.webp` | [neosiam](https://www.pexels.com/@neosiam/) | [Pexels](https://www.pexels.com/photo/wall-mounted-air-conditioner-in-modern-interior-38788452/) | [Pexels License](https://www.pexels.com/license/) | "Wall mounted air conditioner in modern interior" by neosiam, Pexels License. Resized. |
+| `images/plumbing/dishwasher-{480,768,1023}.webp` | [Phyxter Home Services](https://www.flickr.com/photos/193473686@N05) | [Flickr](https://www.flickr.com/photos/193473686@N05/52364858165) | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | "Plumber installing dishwasher" by Phyxter Home Services, CC BY 2.0. Resized. |
+| `images/handyman/furniture-{480,768,1024,1600}.webp` | [Mart Production](https://www.pexels.com/@mart-production/) | [Pexels](https://www.pexels.com/photo/a-man-setting-up-the-crib-7491417/) | [Pexels License](https://www.pexels.com/license/) | "A man setting up the crib" by Mart Production, Pexels License. Resized. |
+| `images/handyman/blinds-{480,768,1024,1105}.webp` | [Gorden Murahmalang](https://www.pexels.com/@gorden-murahmalang-76950525/) | [Pexels](https://www.pexels.com/photo/boy-holding-a-drill-8787526/) | [Pexels License](https://www.pexels.com/license/) | "Boy holding a drill" by Gorden Murahmalang, Pexels License. Resized and cropped. |
+| `images/handyman/measuring-{480,768,1024,1600}.webp` | Ivan Radic | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Handyman_measuring_a_board.jpg) | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | "Handyman measuring a board" by Ivan Radic, CC BY 2.0. Resized and cropped. |
+| `images/hero/kitchen-toolbag-{480,768,895}.webp` | [Heatable](https://www.flickr.com/photos/194279519@N04) | [Flickr](https://www.flickr.com/photos/194279519@N04/51635799414) | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | "Man using tool bag (Creative commons by https://heatable.co.uk/)" by Heatable, CC BY 2.0. Resized and cropped. |
+| `images/home/window-aircond-{480,768,1024,1600}.webp` | [Aleks89](https://www.pexels.com/@aleks89/) | [Pexels](https://www.pexels.com/photo/a-cozy-couch-near-the-window-and-plants-6914713/) | [Pexels License](https://www.pexels.com/license/) | "A cozy couch near the window and plants" by Aleks89, Pexels License. Resized. |
+| `images/join/hand-tools-{480,768,960}.webp` | [The World is a Stage](https://stocksnap.io/author/129954) | [StockSnap](https://stocksnap.io/photo/handyman-tools-UUUGZVEU0R) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | "Handyman Tools" by The World is a Stage, CC0 1.0. Resized. |
+| `images/join/ceiling-wiring-{480,768,1024,1600}.webp` | Sid Mbog | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Electrician_at_work_(2).jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | "Electrician at work (2)" by Sid Mbog, CC BY-SA 4.0. Resized and cropped. Our resized and cropped copies are shared under CC BY-SA 4.0 too. |

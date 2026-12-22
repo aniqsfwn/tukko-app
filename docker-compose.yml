@@ -1,0 +1,158 @@
+# Tukko on one computer: the web app, the API and its worker, PostgreSQL with pgvector, Redis,
+# a local mail inbox and the web server in front, with sample data loaded on first start.
+# Payments, text messages and the bot check run in test mode, so no outside account is needed.
+#
+#   docker compose up -d
+#
+# Then open http://localhost:8080 (the app) and http://localhost:8025 (the mail inbox).
+# Settings are optional and go in a .env file next to this one (see .env.example).
+
+name: tukko-app
+
+x-app: &app
+  image: tukko-api:1.0.0
+  environment:
+    APP_ENV: dev
+    DATABASE_URL: postgresql+asyncpg://tukko:tukko@db:5432/tukko
+    REDIS_URL: redis://redis:6379/0
+    WEB_ORIGIN: http://localhost:${TUKKO_PORT:-8080}
+    PUBLIC_WEB_URL: http://localhost:${TUKKO_PORT:-8080}
+    PUBLIC_API_URL: http://localhost:${TUKKO_PORT:-8080}
+    # Only the web server and the edge server, on the app network, may name the client.
+    TRUSTED_PROXY_IPS: ${APP_SUBNET:-10.251.37.0/24}
+    JWT_SECRET: ${JWT_SECRET:-change-me}
+    HMAC_KEY: ${HMAC_KEY:-change-me}
+    ENCRYPTION_KEY_V1: ${ENCRYPTION_KEY_V1:-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=}
+    SEED_PASSWORD: ${SEED_PASSWORD:-Tukko-try-2026!}
+    LLM_PROVIDER: ${LLM_PROVIDER:-fake}
+    ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+    EMBEDDER_PROVIDER: ${EMBEDDER_PROVIDER:-fake}
+    PAYMENT_PROVIDER: fake
+    EMAIL_PROVIDER: smtp
+    SMTP_HOST: mailpit
+    SMTP_PORT: "1025"
+    SMTP_USERNAME: ""
+    SMTP_PASSWORD: ""
+    SMTP_STARTTLS: "false"
+    EMAIL_FROM: no-reply@tukko.local
+    # Phone codes arrive in the mail inbox, addressed to the account's email.
+    SMS_PROVIDER: email_relay
+    STORAGE_PROVIDER: local
+    TURNSTILE_PROVIDER: fake
+  volumes:
+    - files:/app/.cache/files
+    - embed-cache:/app/.cache/embeddings
+  networks: [app]
+  restart: unless-stopped
+
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: tukko
+      POSTGRES_PASSWORD: tukko
+      POSTGRES_DB: tukko
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tukko -d tukko"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    networks: [app]
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    networks: [app]
+    restart: unless-stopped
+
+  mailpit:
+    image: axllent/mailpit
+    ports:
+      - "${MAIL_PORT:-8025}:8025"
+    networks: [app]
+    restart: unless-stopped
+
+  # Creates the tables and loads the sample data, then exits. Running it again adds nothing.
+  setup:
+    <<: *app
+    command: ["sh", "-c", "alembic upgrade head && python -m seed.full_seed"]
+    restart: "no"
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  api:
+    <<: *app
+    command:
+      - uvicorn
+      - app.main:create_app
+      - --factory
+      - --host=0.0.0.0
+      - --port=8000
+      - --workers=1
+      - --no-proxy-headers
+      - --no-access-log
+      - --log-level=warning
+    depends_on:
+      setup:
+        condition: service_completed_successfully
+
+  worker:
+    <<: *app
+    command: ["arq", "app.worker.main.WorkerSettings"]
+    healthcheck:
+      test: ["CMD", "arq", "app.worker.main.WorkerSettings", "--check"]
+      interval: 60s
+      timeout: 30s
+      start_period: 60s
+      retries: 3
+    depends_on:
+      setup:
+        condition: service_completed_successfully
+
+  web:
+    image: tukko-web:1.0.0
+    environment:
+      NUXT_API_URL: http://api:8000
+      NUXT_TRUSTED_PROXY_HOPS: "1"
+      NUXT_COOKIE_SECURE: "false"
+      # Shows the "Pay (test mode)" button, which the API's test payments answer.
+      NUXT_PUBLIC_PAYMENT_TEST_MODE: "true"
+      NUXT_PUBLIC_SUPPORT_EMAIL: ${SUPPORT_EMAIL:-}
+    depends_on:
+      api:
+        condition: service_healthy
+    networks: [app]
+    restart: unless-stopped
+
+  caddy:
+    image: caddy:2-alpine
+    ports:
+      - "${TUKKO_PORT:-8080}:80"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+    depends_on:
+      web:
+        condition: service_healthy
+    networks: [app]
+    restart: unless-stopped
+
+networks:
+  app:
+    ipam:
+      config:
+        - subnet: ${APP_SUBNET:-10.251.37.0/24}
+
+volumes:
+  db-data:
+  files:
+  embed-cache:

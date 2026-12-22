@@ -1,0 +1,28 @@
+Copyright (c) 2026 Aniq Safwan. All rights reserved.
+
+This repository and the release images published with it (together, "the Software") are
+proprietary. You may download the Software and run it on computers you own or control, only to
+try and evaluate Tukko.
+
+You may not, without written permission from the copyright holder:
+
+- copy, publish, sell, rent, sublicense or otherwise distribute the Software or any part of it;
+- modify the Software or make works based on it;
+- reverse engineer, decompile or disassemble the Software, or try to obtain its source code,
+  except where the law allows this and does not let it be excluded;
+- use the Software, or anything obtained from it, to build or run a competing service;
+- remove or change this notice or any other copyright or trademark notice.
+
+"Tukko" and the Tukko logo are trademarks of the copyright holder.
+
+The Software includes open-source components, each licensed under its own terms, and
+photographs used under their photographers' licences, listed in docs/image-credits.md. Nothing
+in this licence limits the rights those licences give you.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING
+BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NON-INFRINGEMENT. IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR
+OTHER LIABILITY ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR ITS USE.
+
+For permission to do anything this licence does not allow, contact the copyright holder through
+https://github.com/aniqsfwn.
